@@ -13,7 +13,7 @@ SRCS := $(shell find $(SRC) -name "*.cc")
 HDRS := $(shell find $(SRC) -name "*.h")
 OBJS := $(patsubst $(SRC)/%.cc,$(BUILD)/%.o,$(SRCS))
 
-.PHONY: all run debug clean
+.PHONY: all run debug format clean
 all: $(BUILD)/kernel.elf
 
 $(BUILD)/%.o: $(SRC)/%.cc
@@ -28,7 +28,10 @@ run: $(BUILD)/kernel.elf
 
 debug: $(BUILD)/kernel.elf
 	$(QEMU) -kernel $< -s -S
-	
+
+format:
+	clang-format -i $(SRCS) $(HDRS)
+
 clean:
 	rm -rf $(BUILD)
 
