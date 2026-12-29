@@ -4,7 +4,7 @@ BUILD := build
 
 CXX := riscv64-elf-g++
 ARCH := -march=rv64imac_zicsr -mabi=lp64 -mcmodel=medany
-CXXFLAGS := $(ARCH) -std=c++20 -ffreestanding -fno-exceptions -fno-rtti -g -Wall -Wextra \
+CXXFLAGS := $(ARCH) -std=c++20 -ffreestanding -fno-exceptions -fno-rtti -g -Wall -Wextra -Werror \
 	-I$(SRC) -MMD -MP -fno-tree-loop-distribute-patterns
 LDFLAGS := $(ARCH) -nostdlib
 QEMU := qemu-system-riscv64 -machine virt -nographic -bios default

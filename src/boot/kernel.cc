@@ -1,6 +1,7 @@
 #include <stdint.h>
 
 #include "kutil/cstring.h"
+#include "kutil/stdio.h"
 
 extern char __BSS_START, __BSS_END, __STACK_TOP;
 
@@ -9,11 +10,10 @@ boot() {
     asm volatile("la sp, __STACK_TOP\nj kernel_main");
 }
 
-volatile uint8_t bss_test[37];
-
 extern "C" void kernel_main() {
     memset(&__BSS_START, 0, &__BSS_END - &__BSS_START);
-
+    printf("\x1b[2J\x1b[3J\x1b[H");
+    printf("ukernel\n");
     while (1) {
     }
 }
