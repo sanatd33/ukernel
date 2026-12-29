@@ -1,8 +1,5 @@
 CompileFlags:
   Add:
     - --target=riscv64-unknown-elf
-    - -march=rv64imac_zicsr
-    - -mabi=lp64
-    - -mcmodel=medany
-    - -ffreestanding
-    - -std=c++20
+  Remove:
+    - -fno-tree-loop-distribute-patterns
