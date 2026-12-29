@@ -1,3 +1,5 @@
+#include "kutil/cstring.h"
+
 extern char __BSS_START, __BSS_END, __STACK_TOP;
 
 extern "C" __attribute__((naked)) __attribute__((section(".text.boot"))) void boot() {
@@ -5,8 +7,8 @@ extern "C" __attribute__((naked)) __attribute__((section(".text.boot"))) void bo
 }
 
 extern "C" void kernel_main() {
-    asm volatile ("wfi");
-
+    memset(&__BSS_START, 0, &__BSS_END - &__BSS_START);
+    
     while (1) {
         
     }
