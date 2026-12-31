@@ -13,3 +13,4 @@ struct sbi_ret {
 };
 
 sbi_ret sbi_call(sbi_in in);
+void kputchar(char c);

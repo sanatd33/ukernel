@@ -19,3 +19,11 @@ sbi_ret sbi_call(sbi_in in) {
 
     return {.error = a0, .value = a1};
 }
+
+void kputchar(char c) {
+    sbi_call({
+        .eid = 1,
+        .fid = 0,
+        .args = {c},
+    });
+}

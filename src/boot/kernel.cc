@@ -11,9 +11,10 @@ boot() {
 }
 
 extern "C" void kernel_main() {
-    memset(&__BSS_START, 0, &__BSS_END - &__BSS_START);
-    printf("\x1b[2J\x1b[3J\x1b[H");
-    printf("ukernel\n");
+    kmemset(&__BSS_START, 0, &__BSS_END - &__BSS_START);
+    kprintf("\x1b[2J\x1b[3J\x1b[H");
+
+    kprintf("ukernel\n");
     while (1) {
     }
 }
