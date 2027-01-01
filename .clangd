@@ -3,3 +3,6 @@ CompileFlags:
     - --target=riscv64-unknown-elf
   Remove:
     - -fno-tree-loop-distribute-patterns
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
