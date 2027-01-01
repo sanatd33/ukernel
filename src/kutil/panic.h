@@ -1,3 +1,3 @@
 #pragma once
 
-void panic(const char* error);
+[[noreturn]] void panic(const char* error);

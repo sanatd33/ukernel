@@ -4,7 +4,7 @@
 
 #include "ecall.h"
 
-void panic(const char* error) {
+[[noreturn]] void panic(const char* error) {
     auto pprintf = [](const char* format) {
         size_t offset = 0;
         while (format && *(format + offset) != '\0') {
@@ -17,4 +17,8 @@ void panic(const char* error) {
     pprintf("Error Message: ");
     pprintf(error);
     pprintf("\n");
+
+    while (1) {
+        asm volatile("wfi");
+    }
 }

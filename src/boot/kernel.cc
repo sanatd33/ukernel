@@ -15,6 +15,9 @@ extern "C" void kernel_main() {
     kprintf("\x1b[2J\x1b[3J\x1b[H");
 
     kprintf("ukernel\n");
+    kprintf("BSS Start: %p\n", &__BSS_START);
+    kprintf("BSS End: %p\n", &__BSS_END);
+    kprintf("Stack Top: %p\n", &__STACK_TOP);
     while (1) {
     }
 }
