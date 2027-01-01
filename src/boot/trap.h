@@ -1,8 +1,9 @@
+#pragma once
 #include <stdint.h>
 
 extern "C" [[gnu::naked, gnu::aligned(4)]] void trap();
 
-struct [[gnu::packed]] registers {
+struct registers {
     uint64_t ra;
     uint64_t sp;
     uint64_t gp;

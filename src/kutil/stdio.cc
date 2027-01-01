@@ -29,7 +29,7 @@ void print_num(T x) {
     char buf[length + 1];
     kmemset(buf, '\0', length + 1);
 
-    char* ptr = buf + length;
+    char* ptr = buf + length - 1;
     while (x > 0) {
         char digit = (x % Base) + '0';
         if (digit > '9') digit += 'A' - '9' - 1;

@@ -9,7 +9,6 @@ extern "C" [[gnu::naked, gnu::aligned(4)]] void trap() {
     asm volatile(
         "addi sp, sp, -256\n"
         "sd x1, 0(sp)\n"
-        "sd x2, 8(sp)\n"
         "sd x3, 16(sp)\n"
         "sd x4, 24(sp)\n"
         "sd x5, 32(sp)\n"
@@ -45,13 +44,14 @@ extern "C" [[gnu::naked, gnu::aligned(4)]] void trap() {
         "call trap_handler");
 }
 
-extern "C" void trap_handler(registers*) {
+extern "C" void trap_handler(registers* trap_registers) {
     uint64_t scause, sepc, stval;
     asm volatile(
         "csrr %0, scause\n"
         "csrr %1, sepc\n"
         "csrr %2, stval\n"
         : "=r"(scause), "=r"(sepc), "=r"(stval));
-    kprintf("Kernel Trap: scause=%l sepc=%p stval=%p\n", scause, sepc, stval);
+    kprintf("Kernel Trap: scause=%p sepc=%p stval=%p\n", scause, sepc, stval);
+    kprintf("ra=%p sp=%p\n", trap_registers->ra, trap_registers->sp);
     panic("Trap!");
 }
