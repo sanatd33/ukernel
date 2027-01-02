@@ -5,18 +5,9 @@
 #include <stdint.h>
 
 #include "cstring.h"
-#include "ecall.h"
-#include "panic.h"
+#include "kernel/panic.h"
 
 namespace {
-auto kputs = [](const char* format) {
-    size_t offset = 0;
-    while (format && *(format + offset) != '\0') {
-        kputchar(*(format + offset));
-        offset++;
-    }
-};
-
 template <typename T, unsigned Base>
 void print_num(T x) {
     if (x == 0) {
@@ -41,6 +32,16 @@ void print_num(T x) {
     kputs(ptr + 1);
 };
 }  // namespace
+
+void kputs(const char* format) {
+    size_t offset = 0;
+    while (format && *(format + offset) != '\0') {
+        kputchar(*(format + offset));
+        offset++;
+    }
+}
+
+void kclear() { kprintf("\x1b[2J\x1b[3J\x1b[H"); }
 
 void kprintf(const char* format, ...) {
     va_list args;

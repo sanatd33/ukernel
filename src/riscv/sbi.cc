@@ -1,4 +1,4 @@
-#include "ecall.h"
+#include "sbi.h"
 
 #include <stdint.h>
 
@@ -18,12 +18,4 @@ sbi_ret sbi_call(sbi_in in) {
                  : "memory");
 
     return {.error = a0, .value = a1};
-}
-
-void kputchar(char c) {
-    sbi_call({
-        .eid = 1,
-        .fid = 0,
-        .args = {c},
-    });
 }
